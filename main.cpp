@@ -1,7 +1,38 @@
 #include <iostream>
 #include <vector>
+#include <climits>
 
-void counting_sort(std::vector<int> &numbers);
+void counting_sort(std::vector<int> &numbers) {
+    int min = INT_MAX;
+    int max = INT_MIN;
+    for (size_t i = 0; i < numbers.size(); ++i) {
+        int num = numbers[i];
+        if (num > max) {
+            max = num;
+        }
+        if (num < min) {
+            min = num;
+        }
+    }
+
+    size_t range = max - min + 1;
+    std::vector<size_t> indices(range, 0);
+
+    for (size_t i = 0; i < numbers.size(); ++i) {
+        int num = numbers[i];
+        ++indices[num - min];
+    }
+
+    size_t index = 0;
+    for (int i = min; i <= max; ++i) {
+        size_t a = i - min;
+        int count = indices[a];
+        for (int j = 0; j < count; ++j) {
+            numbers[index] = i;
+            ++index;
+        }
+    }
+}
 
 void print_vector(std::vector<int> &numbers);
 
